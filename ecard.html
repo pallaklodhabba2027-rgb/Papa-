@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Papa ❤️</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #ffe6e6;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+  }
+
+  .container {
+    max-width: 400px;
+    width: 90%;
+  }
+
+  h1, h2 {
+    color: #ff4d4d;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  img {
+    width: 100%;
+    max-width: 260px;
+    border-radius: 20px;
+    margin-top: 20px;
+    box-shadow: 0 0 15px pink;
+  }
+
+  button {
+    padding: 12px 20px;
+    font-size: 16px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+  }
+
+  #yesBtn {
+    background-color: #ff4d4d;
+    color: white;
+  }
+
+  #noBtn {
+    background-color: gray;
+    color: white;
+    position: relative;
+  }
+
+  #message {
+    display: none;
+  }
+
+  #tease {
+    margin-top: 10px;
+    color: #ff4d4d;
+    font-weight: bold;
+    min-height: 20px;
+  }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- FIRST SCREEN -->
+
+  <div id="buttons">
+    <h2>Do you love me too? 😄</h2>
+
+<button id="yesBtn" onclick="showMessage()">Yes ❤️</button>
+<button id="noBtn" onmouseover="moveNo()">No 😜</button>
+
+<div id="tease"></div>
+
+
+  </div>
+
+  <!-- SECOND SCREEN -->
+
+  <div id="message">
+    <h1>I Love You Papa ❤️</h1>
+
+```
+<p>
+  Papa, I don't say this enough, but having you in my life is the greatest blessing I could ever ask for.<br><br>
+  Your love, your sacrifices, your presence — everything you do means the world to me.<br><br>
+  I am truly grateful for you, every single day.<br><br>
+  I love you ❤️
+</p>
+
+<img src="papa.jpg">
+```
+
+  </div>
+
+</div>
+
+<script>
+let messages = [
+  "Are you sure? 😏",
+  "Think again 😂",
+  "You can’t say no 😜",
+  "Try harder 😆",
+  "No option doesn’t exist 😎",
+  "Caught you 😁"
+];
+
+let index = 0;
+
+function moveNo() {
+  let btn = document.getElementById("noBtn");
+
+  let x = Math.random() * 150 - 75;
+  let y = Math.random() * 150 - 75;
+
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+
+  document.getElementById("tease").innerText = messages[index];
+  index = (index + 1) % messages.length;
+}
+
+function showMessage() {
+  document.getElementById("buttons").style.display = "none";
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
